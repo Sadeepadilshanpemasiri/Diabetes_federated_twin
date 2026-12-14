@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "architecture": "AMD64",
+  "libraries": {
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "flwr": "1.42.0",
+    "ray": "2.55.1",
+    "shap": "0.54.1",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.66.1",
+    "altair": "6.3.0",
+    "uvicorn": "0.49.0",
+    "websockets": "16.1.1"
+  },
+  "held_out_test_rows": 38353,
+  "verified_training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "dashboard_demo": {
+    "synthetic_BMI_edit": [
+      29,
+      37
+    ],
+    "initial_score": "27.06%",
+    "updated_score": "39.62%"
+  }
+}

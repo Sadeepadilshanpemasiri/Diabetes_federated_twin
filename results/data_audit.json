@@ -1,0 +1,65 @@
+{
+  "raw_rows": 253680,
+  "features": 21,
+  "raw_file_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+  "missing_cells": 0,
+  "invalid_present_cells": 0,
+  "positive_rows": 35346,
+  "raw_repeat_counts": {
+    "extra_matching_rows_features_and_target": 24206,
+    "extra_matching_rows_features_only": 25772,
+    "feature_profiles_with_both_target_labels": 1566
+  },
+  "splits": {
+    "train": {
+      "rows": 177576,
+      "positive": 24742
+    },
+    "validation": {
+      "rows": 38052,
+      "positive": 5302
+    },
+    "test": {
+      "rows": 38052,
+      "positive": 5302
+    }
+  },
+  "split_seed": 42,
+  "stored_splits_match_reconstructed_raw_rows": {
+    "train": true,
+    "validation": true,
+    "test": true
+  },
+  "split_feature_overlaps": [
+    {
+      "reference": "train",
+      "checked": "validation",
+      "checked_rows": 38052,
+      "checked_rows_with_matching_features": 4855,
+      "checked_rows_with_matching_features_and_target": 4566
+    },
+    {
+      "reference": "train",
+      "checked": "test",
+      "checked_rows": 38052,
+      "checked_rows_with_matching_features": 4785,
+      "checked_rows_with_matching_features_and_target": 4466
+    },
+    {
+      "reference": "validation",
+      "checked": "test",
+      "checked_rows": 38052,
+      "checked_rows_with_matching_features": 2175,
+      "checked_rows_with_matching_features_and_target": 2055
+    }
+  ],
+  "interpretation": "Identical survey answers can appear on separate source rows.",
+  "source_verification": {
+    "source_url": "https://archive.ics.uci.edu/static/public/891/data.csv",
+    "doi": "https://doi.org/10.24432/C53919",
+    "source_sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964",
+    "source_rows": 253680,
+    "source_id_unique": true,
+    "features_and_target_match_in_order": true
+  }
+}

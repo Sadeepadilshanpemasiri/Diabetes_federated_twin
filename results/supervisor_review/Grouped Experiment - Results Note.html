@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped Experiment · Results Note</title>
+<style>
+  :root { color:#18332c; background:#e7efea; font-family:'Segoe UI',Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  main { width:min(100%, 850px); margin:0 auto; background:#fff; padding:36px 49px 32px; }
+  .header { border-top:6px solid #14776a; padding-top:19px; }
+  .eyebrow { margin:0 0 4px; font-size:11px; color:#14685b; letter-spacing:.13em; text-transform:uppercase; font-weight:700; }
+  h1 { font:normal 40px/1.04 Georgia,serif; letter-spacing:-.03em; margin:0; }
+  .lead { font-size:15px; color:#4c665c; margin:8px 0 16px; }
+  h2 { color:#175b50; font-size:15px; margin:15px 0 4px; }
+  p { font-size:13px; line-height:1.44; margin:0 0 7px; }
+  table { width:100%; border-spacing:0; border-collapse:collapse; font-size:12px; margin:7px 0 5px; }
+  th,td { border-bottom:1px solid #d8e5de; padding:6px 8px; text-align:right; }
+  th:first-child,td:first-child { text-align:left; }
+  thead th { background:#e9f3ed; color:#194d43; white-space:nowrap; }
+  tbody th { font-weight:600; }
+  .callout { background:#e7f2eb; border-left:4px solid #14776a; padding:9px 11px; margin-top:9px; }
+  .callout p { margin:0; }
+  .foot { margin-top:15px; border-top:1px solid #d8e5de; padding-top:9px; }
+  .foot p { color:#4c665c; font-size:11px; }
+  a { color:#14685b; text-underline-offset:2px; }
+  @page { size:A4; margin:0; }
+  @media print { :root { background:white; } main { width:100%; min-height:100%; } body { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="header">
+    <p class="eyebrow">Group 11 · Diabetes Digital Twin</p>
+    <h1>Grouped-profile experiment</h1>
+    <p class="lead">Held-out evaluation, SHAP and dashboard integration</p>
+  </header>
+
+  <h2>Why the grouped experiment was added</h2>
+  <p>The initial row-level split contained 4,785 test records with a feature profile also present in the training set. For this follow-up, each group of records with identical values across all 21 features was assigned to one split. Groups were stratified by whether their labels were all negative, all positive, or mixed. The split audit recorded zero cross-split feature matches and retained all 253,680 rows.</p>
+  <table aria-label="Grouped split counts">
+    <thead><tr><th>Split</th><th>Records</th><th>Positive records</th><th>Distinct profiles</th></tr></thead>
+    <tbody>
+      <tr><th>Train</th><td>177,387</td><td>24,735</td><td>159,535</td></tr>
+      <tr><th>Validation</th><td>37,940</td><td>5,313</td><td>34,186</td></tr>
+      <tr><th>Test</th><td>38,353</td><td>5,298</td><td>34,187</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Held-out model performance</h2>
+  <p>Preprocessing was fitted on grouped training rows. The centralized MLP used 20 epochs and selected the checkpoint by validation loss. Both Flower FedAvg setups used five clients and five communication rounds. Metrics below are means across seeds 42, 43 and 44, with a 0.5 threshold for class metrics.</p>
+  <table aria-label="Grouped model results">
+    <thead><tr><th>Model</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead>
+    <tbody>
+      <tr><th>Centralized</th><td>0.7951</td><td>0.4393</td><td>0.8297</td><td>0.4228</td></tr>
+      <tr><th>IID FedAvg</th><td>0.7994</td><td>0.4358</td><td>0.8291</td><td>0.4206</td></tr>
+      <tr><th>Non-IID FedAvg</th><td>0.7334</td><td>0.4526</td><td>0.8286</td><td>0.4191</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><p>Non-IID FedAvg retained the highest F1, and centralized training retained the highest PR-AUC. IID FedAvg had the highest mean recall under the grouped split. The original and grouped experiments used different test cohorts.</p></div>
+  <p style="margin-top:8px">Paired 95% intervals used 1,000 resamples of the 34,187 held-out feature profiles. Rows sharing a profile were resampled together within label-composition strata. The intervals describe test-profile sampling uncertainty conditional on the fitted checkpoints.</p>
+  <p>Relative to centralized training, Non-IID F1 rose 1.34 percentage points (95% interval 1.01 to 1.63), and recall fell 6.17 points (5.64 to 6.73). IID recall rose 0.43 points (0.08 to 0.77). Intervals are descriptive and unadjusted for multiple comparisons.</p>
+
+  <h2>Model explanations and prototype demo</h2>
+  <p>SHAP DeepExplainer used 100 grouped training records as background and 200 grouped test records for global importance. General health, age group, BMI, high blood pressure and high cholesterol ranked first through fifth across all three IID seeds.</p>
+  <p>The dashboard runs the grouped IID checkpoint from seed 42 with its grouped scaler and SHAP background. In a synthetic profile, changing BMI from 29 to 37 moved the model score from 27.06% to 39.62%. The dashboard refreshed the feature contributions and saved the edit to its local history.</p>
+
+  <footer class="foot">
+    <p>Research scope includes cross-sectional survey labels, simulated clients and synthetic profile edits. Clinical validation and formal privacy evaluation would require separate studies.</p>
+    <p><a href="https://doi.org/10.24432/C53919">UCI CDC Diabetes Health Indicators</a> · <a href="https://doi.org/10.1111/j.1467-9868.2007.00593.x">Field and Welsh, Bootstrapping Clustered Data</a></p>
+  </footer>
+</main>
+</body>
+</html>

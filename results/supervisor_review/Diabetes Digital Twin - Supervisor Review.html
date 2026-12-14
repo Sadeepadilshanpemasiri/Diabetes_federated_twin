@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes Digital Twin · Group 11 Supervisor Review</title>
+<style>
+  :root { color-scheme:light; --ink:#132b25; --muted:#4e625b; --paper:#f8f7f1; --white:#fff;
+          --line:#d7e2d8; --teal:#127a6b; --forest:#123c34; --mint:#dfefe6; --rust:#a34c34; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#172a25; color:var(--ink); font-family:'Segoe UI',Arial,sans-serif; }
+  #viewport { display:grid; place-items:center; min-height:calc(100dvh - 52px); overflow:hidden; }
+  #stage { width:1440px; height:810px; transform-origin:center; }
+  .slide { width:1440px; height:810px; padding:48px 64px 42px; background:var(--paper); position:relative;
+           overflow:hidden; display:flex; flex-direction:column; }
+  .slide[hidden] { display:none; }
+  .tag { color:var(--teal); font-size:17px; letter-spacing:.13em; text-transform:uppercase; font-weight:750; margin:0 0 12px; }
+  h1,h2,h3,p,figure { margin:0; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; letter-spacing:-.035em; }
+  h1 { font-size:89px; line-height:.99; }
+  h2 { font-size:58px; line-height:1.06; }
+  h3 { font-size:23px; line-height:1.17; }
+  p { font-size:21px; line-height:1.33; }
+  .intro { margin-top:13px; color:var(--muted); font-size:23px; }
+  .footer { margin-top:auto; padding-top:15px; display:flex; justify-content:space-between; align-items:center; gap:20px;
+            color:var(--muted); font-size:15px; border-top:1px solid var(--line); }
+  .footer a { color:#166257; text-decoration-thickness:1px; text-underline-offset:3px; }
+  .cover { padding:0; background:var(--forest); color:#fbfaf2; }
+  .cover-layout { display:grid; grid-template-columns:58% 42%; min-height:100%; }
+  .cover-main { padding:70px 64px; display:flex; flex-direction:column; }
+  .cover .tag { color:#acd8c4; margin-bottom:27px; }
+  .cover .subtitle { color:#dcece0; font-size:27px; max-width:600px; margin:25px 0 42px; }
+  .cover-photo { position:relative; height:810px; background:#294a43; }
+  .cover-photo img { width:100%; height:100%; object-fit:cover; object-position:center; }
+  .cover-photo small { position:absolute; right:15px; bottom:14px; color:white; background:#152b25d9;
+                       border-radius:4px; padding:5px 9px; font-size:14px; }
+  .cover-stats { display:grid; grid-template-columns:1.2fr 1fr 1fr; max-width:680px; gap:18px; margin-top:auto; }
+  .cover-stats div { border-top:1px solid #709b8d; padding-top:14px; color:#dcece0; font-size:17px; }
+  .cover-stats strong { display:block; color:#fff; font-size:34px; margin-bottom:4px; }
+  .pipeline { display:grid; grid-template-columns:repeat(6,1fr); gap:19px; margin-top:45px; }
+  .step { position:relative; border:1px solid var(--line); background:white; border-radius:14px; padding:22px 17px; min-height:224px; }
+  .step:not(:last-child)::after { content:'→'; color:var(--teal); font-weight:bold; background:var(--paper);
+       font-size:22px; position:absolute; right:-23px; top:51%; transform:translateY(-50%); z-index:1; }
+  .step b { font-size:15px; color:var(--teal); display:block; margin-bottom:13px; }
+  .step p { font-size:18px; margin-top:9px; color:var(--muted); }
+  .step:last-child { background:#e1f0e8; }
+  .split { margin-top:28px; }
+  .split h3 { font-size:21px; margin-bottom:13px; }
+  .split-strip { display:grid; grid-template-columns:70fr 15fr 15fr; border-radius:9px; overflow:hidden; }
+  .split-strip span { min-height:54px; padding:14px 16px; font-size:17px; white-space:nowrap; font-weight:650; }
+  .split-strip span:nth-child(1){background:#1d6558;color:#fff;}
+  .split-strip span:nth-child(2){background:#bddcce;}
+  .split-strip span:nth-child(3){background:#f0d7c4;}
+  .small { font-size:16px; color:var(--muted); margin-top:14px; }
+  .main-aside { display:grid; grid-template-columns:minmax(0, 1fr) 315px; gap:29px; margin-top:31px; align-items:center; }
+  .panel { border:1px solid var(--line); border-radius:15px; background:var(--white); padding:19px; }
+  .panel img { display:block; margin:auto; width:100%; height:auto; object-fit:contain; }
+  .partitions img { max-height:430px; }
+  .metric-plot img { max-height:400px; }
+  .callouts { display:grid; gap:15px; }
+  .callout { background:var(--mint); border-radius:13px; padding:19px 21px; }
+  .callout p { color:var(--muted); font-size:18px; margin-top:7px; }
+  .callout.warm { background:#f4e4d9; }
+  .callout.warm h3 { color:#843b29; }
+  .explain-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:23px; margin-top:29px; }
+  .explain-layout .panel { min-width:0; }
+  .explain-layout img { height:335px; }
+  .explain-layout h3 { margin:0 0 7px 7px; }
+  .explain-layout figcaption { font-size:16px; color:var(--muted); margin:8px 7px 0; }
+  .note { margin-top:18px; background:#e2eee5; padding:12px 17px; border-radius:8px; font-size:17px; color:#29483d; }
+  .demo-layout { display:grid; grid-template-columns:710px 1fr; gap:25px; margin-top:20px; align-items:start; }
+  .screen { border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#f4f8f6; }
+  .screen img { display:block; width:100%; height:auto; }
+  .screen figcaption { background:white; border-top:1px solid var(--line); padding:8px 13px; font-size:16px; color:var(--muted); }
+  .demo-score { display:grid; grid-template-columns:auto auto; align-items:center; gap:5px 17px;
+                border-radius:11px; padding:13px 18px; background:var(--mint); margin:0 0 11px; }
+  .demo-score strong { font-size:34px; line-height:1; letter-spacing:-.035em; }
+  .demo-score span { font-size:18px; justify-self:end; color:var(--muted); }
+  .demo-score p { grid-column:1/-1; font-size:16px; color:var(--muted); }
+  .history-screen img { max-height:306px; object-fit:contain; }
+  .demo-footer { font-size:15px; }
+  .controls { height:52px; display:flex; align-items:center; justify-content:center; gap:14px; color:#e7eee6; font-size:15px; }
+  .controls button { background:#28453c; color:inherit; border:1px solid #77978a; border-radius:7px;
+                     font:inherit; min-height:32px; padding:3px 15px; cursor:pointer; }
+  .controls button:disabled { opacity:.47; cursor:default; }
+  .controls output { min-width:55px; text-align:center; }
+  @page { size:15in 8.4375in; margin:0; }
+  @media print {
+    html,body { width:1440px; margin:0; background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    #viewport { display:block; overflow:visible; min-height:0; }
+    #stage { transform:none!important; width:1440px; height:auto; }
+    .slide,.slide[hidden] { display:flex!important; break-after:page; page-break-after:always; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+    .controls { display:none!important; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport">
+<div id="stage">
+  <section class="slide cover" aria-label="Title">
+    <div class="cover-layout">
+      <div class="cover-main">
+        <p class="tag">Group 11 · Supervisor review</p>
+        <h1>Diabetes<br>Digital Twin</h1>
+        <p class="subtitle">An explainable federated-learning prototype for diabetes-status classification</p>
+        <div class="cover-stats">
+          <div><strong>253,680</strong>survey records</div>
+          <div><strong>5</strong>simulated clients</div>
+          <div><strong>3</strong>federated seeds</div>
+        </div>
+      </div>
+      <figure class="cover-photo"><img src="visuals/research_cover.png" alt="Illustrative photograph of a glucose meter beside a research laptop"><small>Illustrative image</small></figure>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Research workflow">
+    <p class="tag">Research workflow</p>
+    <h2>From survey records to an editable profile</h2>
+    <p class="intro">Predict the survey label and show which inputs contributed to the model score.</p>
+    <div class="pipeline">
+      <article class="step"><b>01 · DATA</b><h3>Survey records</h3><p>Public CDC indicators with 21 input features.</p></article>
+      <article class="step"><b>02 · PREPARE</b><h3>Group and split</h3><p>Keep identical profiles together. Fit preprocessing on grouped training data.</p></article>
+      <article class="step"><b>03 · TRAIN</b><h3>Compare setups</h3><p>Centralized MLP plus IID and non-IID Flower FedAvg.</p></article>
+      <article class="step"><b>04 · EVALUATE</b><h3>One test set</h3><p>Same held-out rows for each checkpoint. Threshold 0.5 for class metrics.</p></article>
+      <article class="step"><b>05 · EXPLAIN</b><h3>Apply SHAP</h3><p>Global feature importance and contributions for one profile.</p></article>
+      <article class="step"><b>06 · DEMO</b><h3>Edit and compare</h3><p>Update the Streamlit score, SHAP chart and local history.</p></article>
+    </div>
+    <div class="split">
+      <h3>Grouped train, validation and test records</h3>
+      <div class="split-strip" aria-label="Approximately 70 percent train, 15 percent validation, 15 percent test">
+        <span>Train · 177,387</span><span>Validation · 37,940</span><span>Test · 38,353</span>
+      </div>
+      <p class="small">In the original row split, 4,785 test rows shared their feature profile with training rows. In this grouped split, the count is zero.</p>
+    </div>
+    <div class="footer"><span>Group 11 · Diabetes Digital Twin</span><a href="https://doi.org/10.24432/C53919">UCI CDC Diabetes Health Indicators dataset</a></div>
+  </section>
+
+  <section class="slide" aria-label="Federated learning setup">
+    <p class="tag">Federated learning</p>
+    <h2>Five clients, two class distributions</h2>
+    <p class="intro">The same training records were repartitioned to test similar and unequal client class mixes.</p>
+    <div class="main-aside">
+      <figure class="panel partitions"><img src="visuals/grouped_client_label_mix.png" alt="Five grouped IID clients at about 13.9% positive and five grouped non-IID clients ranging from 3.5% to 31.4% positive."></figure>
+      <aside class="callouts">
+        <div class="callout"><h3>IID</h3><p>Each client has about 13.9% positive training records.</p></div>
+        <div class="callout warm"><h3>Non-IID</h3><p>Positive rates range from 3.5% to 31.4%. Every client has both classes.</p></div>
+        <div class="callout"><h3>Flower FedAvg</h3><p>Each client reads its own training partition and returns model updates for weighted averaging.</p></div>
+      </aside>
+    </div>
+    <div class="footer"><span>About 35,477 rows per client</span><span>Five communication rounds per seed · Simulated data locality</span></div>
+  </section>
+
+  <section class="slide" aria-label="Evaluation results">
+    <p class="tag">Held-out evaluation</p>
+    <h2>Recall and F1 favor different setups</h2>
+    <p class="intro">All checkpoints used the same 38,353 held-out records in the grouped experiment.</p>
+    <div class="main-aside">
+      <figure class="panel metric-plot"><img src="visuals/grouped_held_out_metrics.png" alt="Grouped results: IID has the highest recall, Non-IID has the highest F1, and Centralized has the highest PR-AUC."></figure>
+      <aside class="callouts">
+        <div class="callout"><h3>Centralized baseline</h3><p>Highest mean PR-AUC at 0.423. IID FedAvg had the highest mean recall at 0.799.</p></div>
+        <div class="callout warm"><h3>Non-IID FedAvg</h3><p>Highest mean F1 at 0.453, with mean recall of 0.733 at the 0.5 threshold.</p></div>
+        <div class="callout"><h3>ROC-AUC</h3><p>Centralized 0.8297 · IID 0.8291 · Non-IID 0.8286.</p></div>
+      </aside>
+    </div>
+    <p class="note"><strong>Non-IID vs centralized.</strong> F1 rose 1.34 pp [1.01, 1.63]. Recall fell 6.17 pp [5.64, 6.73]. Brackets show paired 95% bootstrap intervals.</p>
+    <div class="footer"><span>Plot whiskers show ±1 standard deviation across training seeds.</span><span>Grouped test set · Threshold 0.5</span></div>
+  </section>
+
+  <section class="slide" aria-label="SHAP explanations">
+    <p class="tag">Explainable AI</p>
+    <h2>What contributed to the model score?</h2>
+    <p class="intro">SHAP explains the grouped IID FedAvg positive-class model output in logit units.</p>
+    <div class="explain-layout">
+      <figure class="panel"><h3>Global · Top five features</h3><img src="visuals/grouped_shap_top_features.png" alt="Mean absolute SHAP rankings: general health, age group, BMI, high blood pressure and high cholesterol."><figcaption>Mean importance across three IID seeds on 200 grouped test records.</figcaption></figure>
+      <figure class="panel"><h3>Local · One held-out profile</h3><img src="visuals/grouped_shap_profile.png" alt="SHAP waterfall showing BMI and high blood pressure as the largest upward contributions for this profile."><figcaption>BMI and high blood pressure gave the largest upward contributions for this example.</figcaption></figure>
+    </div>
+    <p class="note">The top five stayed in the same order across the three IID seeds. SHAP used 100 training records as its background.</p>
+    <div class="footer"><span>DeepExplainer · Local example uses seed 42</span><span>Feature attributions describe model behavior</span></div>
+  </section>
+
+  <section class="slide" aria-label="Dashboard demo">
+    <p class="tag">Streamlit dashboard</p>
+    <h2>One edit refreshes the explanation and history</h2>
+    <div class="demo-layout">
+      <figure class="screen"><img src="visuals/grouped_dashboard_prediction.png" alt="Grouped IID dashboard after changing BMI to 37. It shows a score of 39.62% and the updated SHAP chart."><figcaption>Actual application · Grouped IID FedAvg · Seed 42</figcaption></figure>
+      <div>
+        <div class="demo-score"><strong>27.06% → 39.62%</strong><span>Model score</span><p>In the synthetic demo, BMI changed from 29 to 37.</p></div>
+        <figure class="screen history-screen"><img src="visuals/grouped_dashboard_history.png" alt="Update history showing the starting synthetic profile and the saved BMI edit."><figcaption>Actual application · Saved grouped-model update history</figcaption></figure>
+      </div>
+    </div>
+    <div class="footer demo-footer"><span>Research scope · Simulated clients, survey-label prediction and synthetic profile updates.</span><span>Clinical validation and formal privacy evaluation remain outside this prototype.</span></div>
+  </section>
+</div>
+</main>
+<nav class="controls" aria-label="Presentation navigation">
+  <button id="previous" type="button">Previous</button>
+  <output id="counter" aria-live="polite"></output>
+  <button id="next" type="button">Next</button>
+  <button id="full" type="button">Full screen</button>
+</nav>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let current = 0;
+  function sizeSlide() {
+    const scale = Math.min(innerWidth / 1440, (innerHeight - 52) / 810);
+    stage.style.transform = `scale(${scale})`;
+    stage.style.marginInline = `${(1440 * scale - 1440) / 2}px`;
+    stage.style.marginBlock = `${(810 * scale - 810) / 2}px`;
+  }
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    document.getElementById('counter').value = `${current + 1} / ${slides.length}`;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+  previous.onclick = () => showSlide(current - 1);
+  next.onclick = () => showSlide(current + 1);
+  document.getElementById('full').onclick = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  };
+  addEventListener('resize', sizeSlide);
+  addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); showSlide(current + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); showSlide(current - 1); }
+  });
+  showSlide(0);
+  sizeSlide();
+</script>
+</body>
+</html>

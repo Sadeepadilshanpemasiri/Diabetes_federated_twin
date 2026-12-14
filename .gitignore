@@ -1,0 +1,8 @@
+/.venv/
+/.venv-flower/
+/venv/
+__pycache__/
+*.py[cod]
+/.env
+/.streamlit/secrets.toml
+/results/profile_history.sqlite3*

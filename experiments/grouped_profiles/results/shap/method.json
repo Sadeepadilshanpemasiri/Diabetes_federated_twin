@@ -1,0 +1,23 @@
+{
+  "method": "SHAP DeepExplainer",
+  "model": "IID FedAvg",
+  "experiment": "experiments\\grouped_profiles",
+  "primary_seed": 42,
+  "explained_output": "Positive-class logit for Diabetes_binary = 1",
+  "sample_seed": 42,
+  "training_background_rows": 100,
+  "held_out_global_rows": 200,
+  "global_importance": "Mean absolute SHAP contribution in logit units",
+  "rank_spearman": {
+    "Seed 42 and Seed 43": 0.9948051948051948,
+    "Seed 42 and Seed 44": 0.9831168831168832,
+    "Seed 43 and Seed 44": 0.9753246753246754
+  },
+  "local_example": {
+    "test_row_index_zero_based": 7375,
+    "background_base_logit": -1.002286434173584,
+    "original_model_score": 0.6167294979095459,
+    "edited_model_score": 0.6186690330505371,
+    "edit": "BMI increased by 1 for an input-sensitivity check"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "method": "Paired stratified feature-profile cluster bootstrap, percentile intervals",
+  "resamples": 1000,
+  "resampling_seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "model_checkpoints": {
+    "Centralized": [
+      "centralized_model_seed_42.pth",
+      "centralized_model_seed_43.pth",
+      "centralized_model_seed_44.pth"
+    ],
+    "IID FedAvg": [
+      "federated_model_iid.pth",
+      "federated_model_iid_seed_43.pth",
+      "federated_model_iid_seed_44.pth"
+    ],
+    "Non-IID FedAvg": [
+      "federated_model_non-iid.pth",
+      "federated_model_non-iid_seed_43.pth",
+      "federated_model_non-iid_seed_44.pth"
+    ]
+  },
+  "test_records": 38353,
+  "positive_test_records": 5298,
+  "threshold": 0.5,
+  "percentiles": [
+    2.5,
+    97.5
+  ],
+  "estimand": "Mean of each metric over the three fixed checkpoints per training setup",
+  "scope": "Held-out profile sampling uncertainty conditional on the fitted models and observed counts of profile strata",
+  "multiplicity": "Descriptive intervals without multiple-comparison adjustment",
+  "test_feature_profiles": 34187,
+  "resampling_unit": "All rows sharing the same feature values",
+  "strata": "Negative-only, positive-only and mixed-label feature profiles"
+}

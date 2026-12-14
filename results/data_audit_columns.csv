@@ -1,0 +1,23 @@
+Column,Missing,Invalid present values,Observed minimum,Observed maximum,Accepted minimum,Accepted maximum
+Diabetes_binary,0,0,0.0,1.0,0,1.0
+HighBP,0,0,0.0,1.0,0,1.0
+HighChol,0,0,0.0,1.0,0,1.0
+CholCheck,0,0,0.0,1.0,0,1.0
+Smoker,0,0,0.0,1.0,0,1.0
+Stroke,0,0,0.0,1.0,0,1.0
+HeartDiseaseorAttack,0,0,0.0,1.0,0,1.0
+PhysActivity,0,0,0.0,1.0,0,1.0
+Fruits,0,0,0.0,1.0,0,1.0
+Veggies,0,0,0.0,1.0,0,1.0
+HvyAlcoholConsump,0,0,0.0,1.0,0,1.0
+AnyHealthcare,0,0,0.0,1.0,0,1.0
+NoDocbcCost,0,0,0.0,1.0,0,1.0
+DiffWalk,0,0,0.0,1.0,0,1.0
+Sex,0,0,0.0,1.0,0,1.0
+BMI,0,0,12.0,98.0,1,
+GenHlth,0,0,1.0,5.0,1,5.0
+MentHlth,0,0,0.0,30.0,0,30.0
+PhysHlth,0,0,0.0,30.0,0,30.0
+Age,0,0,1.0,13.0,1,13.0
+Education,0,0,1.0,6.0,1,6.0
+Income,0,0,1.0,8.0,1,8.0

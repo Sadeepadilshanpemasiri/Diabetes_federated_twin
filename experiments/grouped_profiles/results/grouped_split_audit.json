@@ -1,0 +1,36 @@
+{
+  "split_seed": 42,
+  "group_key": "All 21 raw survey features",
+  "stratification": "Groups stratified by negative-only, positive-only, or mixed labels",
+  "target_group_split": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "splits": {
+    "train": {
+      "rows": 177387,
+      "positive": 24735,
+      "positive_rate": 0.1394408834920259,
+      "feature_groups": 159535
+    },
+    "validation": {
+      "rows": 37940,
+      "positive": 5313,
+      "positive_rate": 0.14003690036900368,
+      "feature_groups": 34186
+    },
+    "test": {
+      "rows": 38353,
+      "positive": 5298,
+      "positive_rate": 0.1381378249419863,
+      "feature_groups": 34187
+    }
+  },
+  "cross_split_feature_matches": {
+    "train to validation": 0,
+    "train to test": 0,
+    "validation to test": 0
+  },
+  "preprocessing_fit": "Grouped training rows only"
+}

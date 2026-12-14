@@ -1,0 +1,60 @@
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "diabetes-federated-twin"
+version = "1.0.0"
+description = "Federated Learning for Diabetes Prediction"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "flwr[simulation]==1.42.0",
+    "torch",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "joblib"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.flwr.app]
+publisher = "diabetes-research"
+
+[tool.flwr.app.components]
+serverapp = "src.federated_server:app"
+clientapp = "src.federated_client:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 5
+local-epochs = 1
+learning-rate = 0.001
+batch-size = 256
+partition-type = "iid"
+seed = 42
+experiment-dir = "."
+
+
+#######################################################################
+# CONFIGURATION MIGRATION NOTICE:
+#
+# What was previously called "federation config" for SuperLink
+# connections in pyproject.toml has been renamed and moved.
+#
+# These settings are now **SuperLink connection configuration**
+# and are defined in the Flower configuration file.
+#
+# The entries below are commented out intentionally and are kept
+# only as a migration reference.
+#
+# Docs: https://flower.ai/docs/framework/ref-flower-configuration.html
+#######################################################################
+
+# [tool.flwr.federations]
+# default = "local-simulation"
+
+# [tool.flwr.federations.local-simulation]
+# options.num-supernodes = 5
+# options.backend.client-resources.num-cpus = 1

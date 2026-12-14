@@ -1,0 +1,22 @@
+Comparison,Metric,Estimate,Lower 95%,Upper 95%
+IID FedAvg minus Centralized,Accuracy,-0.00198851,-0.00329418,-0.00068306
+IID FedAvg minus Centralized,Precision,-0.00206868,-0.00342319,-0.00064853
+IID FedAvg minus Centralized,Recall,-0.00333208,-0.00679146,0.00006287
+IID FedAvg minus Centralized,Specificity,-0.00177099,-0.00323766,-0.00042723
+IID FedAvg minus Centralized,F1,-0.00271915,-0.00455025,-0.00080567
+IID FedAvg minus Centralized,ROC-AUC,-0.00215092,-0.00290842,-0.00140093
+IID FedAvg minus Centralized,PR-AUC,-0.00669197,-0.00927246,-0.00426981
+Non-IID FedAvg minus Centralized,Accuracy,0.03649392,0.03443512,0.03849119
+Non-IID FedAvg minus Centralized,Precision,0.02342233,0.02069535,0.02610521
+Non-IID FedAvg minus Centralized,Recall,-0.07223689,-0.07846253,-0.06620143
+Non-IID FedAvg minus Centralized,Specificity,0.05409669,0.05197964,0.05624427
+Non-IID FedAvg minus Centralized,F1,0.01101843,0.00757651,0.01427939
+Non-IID FedAvg minus Centralized,ROC-AUC,-0.00303433,-0.00391378,-0.00219245
+Non-IID FedAvg minus Centralized,PR-AUC,-0.00903980,-0.01255597,-0.00596227
+Non-IID FedAvg minus IID FedAvg,Accuracy,0.03848243,0.03665094,0.04047093
+Non-IID FedAvg minus IID FedAvg,Precision,0.02549101,0.02299286,0.02806375
+Non-IID FedAvg minus IID FedAvg,Recall,-0.06890482,-0.07425185,-0.06349648
+Non-IID FedAvg minus IID FedAvg,Specificity,0.05586768,0.05397430,0.05781170
+Non-IID FedAvg minus IID FedAvg,F1,0.01373758,0.01051733,0.01691405
+Non-IID FedAvg minus IID FedAvg,ROC-AUC,-0.00088341,-0.00118431,-0.00056058
+Non-IID FedAvg minus IID FedAvg,PR-AUC,-0.00234783,-0.00355289,-0.00108932
