@@ -48,7 +48,7 @@ OPTIONS = {
                            "50–54", "55–59", "60–64", "65–69", "70–74", "75–79", "80+"], 1)),
     "GenHlth": dict(enumerate(["Excellent", "Very good", "Good", "Fair", "Poor"], 1)),
     "Sex": {0: "Female", 1: "Male"},
-    "Education": dict(enumerate(["No school or kindergarten", "Grades 1–8", "Grades 9–11",
+    "Education": dict(enumerate(["No school or kindergarten", "Grades 1–5", "Grades 6–11",
                                  "High school graduate", "Some college or technical school",
                                  "College graduate"], 1)),
     "Income": dict(enumerate(["Under $10,000", "$10,000–14,999", "$15,000–19,999",
@@ -136,7 +136,7 @@ def feature_input(key, current, column):
     if key in RANGES:
         minimum, maximum = RANGES[key]
         return column.number_input(label, minimum, maximum, int(current), step=1, key=widget_key)
-    return int(column.toggle(label, bool(current), key=widget_key))
+    return int(column.toggle(label, bool(current), key=widget_key, wrap=True))
 
 
 def profile_form(current):
@@ -256,9 +256,12 @@ def show_history(history):
             tooltip=["Update", alt.Tooltip("Model score:Q", format=".2%"), "Profile edits"],
         ).properties(height=220)
         st.altair_chart(chart, width="stretch")
+    # Allow horizontal scrolling past the longest edit, including cell padding.
+    edits_width = max(400, 10 * max(table["Profile edits"].str.len(), default=0) + 32)
     st.dataframe(table.iloc[::-1], hide_index=True, width="stretch", column_config={
+        "Update": st.column_config.NumberColumn(width="small", pinned=True),
         "Model score": st.column_config.NumberColumn(format="percent"),
-        "Profile edits": st.column_config.TextColumn(width="large"),
+        "Profile edits": st.column_config.TextColumn(width=edits_width),
     })
 
 
